@@ -1,0 +1,80 @@
+{
+  "task": "order-guard 三万条老单回放",
+  "generatedAt": "2026-12-10T04:41:09.243Z",
+  "seed": 20261210,
+  "count": 30000,
+  "policy": "reject",
+  "formatMode": "check",
+  "formatValidationEnabled": true,
+  "ignoredFormats": [],
+  "totals": {
+    "processed": 30000,
+    "accepted": 24600,
+    "rejected": 5400
+  },
+  "byRule": {
+    "format": 1800,
+    "additionalProperties": 1500,
+    "required": 900,
+    "type": 600,
+    "unionRequired": 600
+  },
+  "byFault": {
+    "badEmail": 1800,
+    "extraField": 1500,
+    "missingId": 900,
+    "badType": 600,
+    "missingGroup": 600
+  },
+  "golden": {
+    "file": "/home/feedback/feedback/uidreczz28jTPT6g2Ny/order-guard/replay/golden-verdicts.jsonl",
+    "entries": 30000,
+    "compared": 30000,
+    "matched": 30000,
+    "mismatches": [],
+    "exact": true
+  },
+  "roundTrip": {
+    "mismatches": 0,
+    "emptyStored": 0
+  },
+  "timing": {
+    "wallMs": 4268.4,
+    "budgetMs": 40000,
+    "perRecord": {
+      "avgMs": 0.0938,
+      "p50Ms": 0.0762,
+      "p95Ms": 0.1735,
+      "p99Ms": 0.2904,
+      "maxMs": 5.9966
+    },
+    "within2msCount": 29994,
+    "within2msPct": 99.98
+  },
+  "bench": {
+    "iterations": 5000,
+    "warmup": 500,
+    "avgMs": 0.0834,
+    "p50Ms": 0.0712,
+    "p95Ms": 0.1333,
+    "p99Ms": 0.1929,
+    "maxMs": 0.6045
+  },
+  "gates": {
+    "processedExactly": true,
+    "totalUnder40s": true,
+    "perOrderP99Under2ms": true,
+    "replayP99ObservedUnder2ms": true,
+    "goldenExact": true,
+    "roundTripExact": true,
+    "noEmptyStored": true,
+    "everyBlockedNamed": true,
+    "allPass": true
+  },
+  "artifacts": {
+    "reportJson": "/home/feedback/feedback/uidreczz28jTPT6g2Ny/order-guard/out/replay-report.json",
+    "reportTxt": "/home/feedback/feedback/uidreczz28jTPT6g2Ny/order-guard/out/replay-report.txt",
+    "verdictsJsonl": "/home/feedback/feedback/uidreczz28jTPT6g2Ny/order-guard/out/verdicts.jsonl",
+    "blockedJsonl": "/home/feedback/feedback/uidreczz28jTPT6g2Ny/order-guard/out/blocked-orders.jsonl"
+  }
+}

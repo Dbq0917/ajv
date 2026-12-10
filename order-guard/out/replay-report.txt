@@ -1,0 +1,34 @@
+============================================================
+ order-guard 三万条老单回放报告
+============================================================
+生成时间        : 2026-12-10T04:41:09.243Z
+种子/条数       : seed=20261210 count=30000
+字段策略        : reject（reject=多余字段逐名驳回，通过单原样留存）
+格式校验        : check（真校验=true）
+
+判定总数        : 30000
+通过            : 24600
+拦截            : 5400
+按规则分布      : format=1800  additionalProperties=1500  required=900  type=600  unionRequired=600
+按故障画像      : badEmail=1800  extraField=1500  missingId=900  badType=600  missingGroup=600
+
+金标比对        : 30000/30000 一致，不一致 0
+逐单往返一致    : 不一致 0；空存储 0
+每条拦截可定位  : 是（字段+规则+原因写入 blocked-orders.jsonl）
+
+回放总耗时      : 4268.4 ms（预算 40000 ms，达标）
+单份耗时(回放)  : avg=0.0938ms p50=0.0762 p99=0.2904 max=5.9966
+单份≤2ms 占比  : 99.98%（29994/30000）
+基准(500预热+5000次): avg=0.0834ms p50=0.0712 p99=0.1929 max=0.6045（p99 预算 2ms，达标）
+
+GATE PASS  processedExactly
+GATE PASS  totalUnder40s
+GATE PASS  perOrderP99Under2ms
+GATE PASS  replayP99ObservedUnder2ms
+GATE PASS  goldenExact
+GATE PASS  roundTripExact
+GATE PASS  noEmptyStored
+GATE PASS  everyBlockedNamed
+
+REPLAY RESULT: PASS（三万条判定与金标一处不差，性能与往返一致性全部达标）
+============================================================
