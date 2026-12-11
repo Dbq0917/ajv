@@ -68,3 +68,13 @@ export {JSONSchemaType} from "./types/json-schema"
 export {_, str, stringify, nil, Name, Code, CodeGen, CodeGenOptions} from "./compile/codegen"
 export {default as ValidationError} from "./runtime/validation_error"
 export {default as MissingRefError} from "./compile/ref_error"
+export {HotReloadValidator} from "./hotreload"
+export type {
+  DefinitionMap,
+  ToolMap,
+  HotReloadOptions,
+  ReloadResult,
+  ValidationOutcome,
+  FormError,
+} from "./hotreload"
+export {toFormErrors, errorsForField, instancePathToField} from "./hotreload"
